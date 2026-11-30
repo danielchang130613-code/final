@@ -1,0 +1,23 @@
+# AgroAcopio — ignorados
+node_modules/
+dist/
+build/
+out/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+pubspec.lock
+*.iml
+.idea/
+.vscode/*
+!.vscode/extensions.json
+android/local.properties
+android/app/build/
+ios/Pods/
+backend/pb_data/
+backend/pocketbase.exe
+backend/pocketbase
+*.log
+.env
+.DS_Store
