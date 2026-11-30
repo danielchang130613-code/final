@@ -1,0 +1,93 @@
+{
+  "_comment": "Importar en PocketBase Admin UI: Settings > Import collections (o vía API con superusuario). Reglas: '' = pública (sin auth, por diseño), null = solo superusuario. eventos: escritura solo servidor/superusuario.",
+  "collections": [
+    {
+      "name": "productores", "type": "base",
+      "listRule": "", "viewRule": "", "createRule": "", "updateRule": "", "deleteRule": "",
+      "fields": [
+        { "name": "id", "type": "text", "primaryKey": true, "required": true },
+        { "name": "codigo", "type": "text", "required": true },
+        { "name": "nombre", "type": "text", "required": true },
+        { "name": "telefono", "type": "text", "required": true },
+        { "name": "saldo", "type": "number", "required": false }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_productores_codigo ON productores (codigo)",
+        "CREATE UNIQUE INDEX idx_productores_telefono ON productores (telefono)"
+      ]
+    },
+    {
+      "name": "productos", "type": "base",
+      "listRule": "", "viewRule": "", "createRule": "", "updateRule": "", "deleteRule": "",
+      "fields": [
+        { "name": "id", "type": "text", "primaryKey": true, "required": true },
+        { "name": "nombre", "type": "text", "required": true },
+        { "name": "precio_kilo", "type": "number", "required": true },
+        { "name": "vida_util_dias", "type": "number", "required": true }
+      ]
+    },
+    {
+      "name": "puntos_venta", "type": "base",
+      "listRule": "", "viewRule": "", "createRule": "", "updateRule": "", "deleteRule": "",
+      "fields": [
+        { "name": "id", "type": "text", "primaryKey": true, "required": true },
+        { "name": "nombre", "type": "text", "required": true },
+        { "name": "direccion", "type": "text", "required": true }
+      ]
+    },
+    {
+      "name": "lotes", "type": "base",
+      "listRule": "", "viewRule": "", "createRule": "", "updateRule": "", "deleteRule": "",
+      "fields": [
+        { "name": "id", "type": "text", "primaryKey": true, "required": true },
+        { "name": "codigo", "type": "text", "required": true },
+        { "name": "productor_id", "type": "relation", "required": true, "collectionId": "productores", "maxSelect": 1 },
+        { "name": "producto_id", "type": "relation", "required": true, "collectionId": "productos", "maxSelect": 1 },
+        { "name": "estado", "type": "select", "required": true, "values": ["anunciado", "recibido", "en_control", "aceptado", "rechazado", "cancelado"] },
+        { "name": "cantidad_estimada", "type": "number", "required": true },
+        { "name": "fecha_prevista", "type": "date", "required": false },
+        { "name": "peso_bruto", "type": "number", "required": false },
+        { "name": "peso_recipiente", "type": "number", "required": false },
+        { "name": "peso_neto", "type": "number", "required": false },
+        { "name": "calidad", "type": "select", "required": false, "values": ["A", "B", "C"] },
+        { "name": "precio_kilo_congelado", "type": "number", "required": false },
+        { "name": "motivo_rechazo", "type": "text", "required": false },
+        { "name": "fecha_recepcion", "type": "date", "required": false },
+        { "name": "fotos", "type": "file", "required": false, "maxSelect": 3, "maxSize": 5242880 }
+      ],
+      "indexes": ["CREATE UNIQUE INDEX idx_lotes_codigo ON lotes (codigo)"]
+    },
+    {
+      "name": "despachos", "type": "base",
+      "listRule": "", "viewRule": "", "createRule": "", "updateRule": "", "deleteRule": "",
+      "fields": [
+        { "name": "id", "type": "text", "primaryKey": true, "required": true },
+        { "name": "lote_id", "type": "relation", "required": true, "collectionId": "lotes", "maxSelect": 1 },
+        { "name": "punto_venta_id", "type": "relation", "required": true, "collectionId": "puntos_venta", "maxSelect": 1 },
+        { "name": "cantidad_kilos", "type": "number", "required": true },
+        { "name": "fecha", "type": "date", "required": false }
+      ]
+    },
+    {
+      "name": "pagos", "type": "base",
+      "listRule": "", "viewRule": "", "createRule": "", "updateRule": "", "deleteRule": "",
+      "fields": [
+        { "name": "id", "type": "text", "primaryKey": true, "required": true },
+        { "name": "productor_id", "type": "relation", "required": true, "collectionId": "productores", "maxSelect": 1 },
+        { "name": "monto", "type": "number", "required": true },
+        { "name": "fecha", "type": "date", "required": false }
+      ]
+    },
+    {
+      "name": "eventos", "type": "base",
+      "listRule": "", "viewRule": "", "createRule": null, "updateRule": null, "deleteRule": null,
+      "fields": [
+        { "name": "id", "type": "text", "primaryKey": true, "required": true },
+        { "name": "lote_id", "type": "relation", "required": true, "collectionId": "lotes", "maxSelect": 1 },
+        { "name": "estado_anterior", "type": "text", "required": false },
+        { "name": "estado_nuevo", "type": "text", "required": true },
+        { "name": "fecha", "type": "date", "required": false }
+      ]
+    }
+  ]
+}

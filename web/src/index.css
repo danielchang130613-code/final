@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-gray-50 text-slate-800 font-sans antialiased; }
+
+/* Tarjeta blanca flotante: bordes muy redondeados + sombra suave */
+.card { @apply bg-white rounded-3xl shadow-tarjeta; }
+.card-row { @apply bg-white rounded-2xl shadow-tarjeta mb-4 p-5 flex items-center gap-4 flex-wrap; }
+
+.input {
+  @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm
+         outline-none focus:border-acento focus:ring-2 focus:ring-acento/20 transition;
+}
+.btn-acento {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-acento px-5 py-2.5
+         text-sm font-semibold text-white shadow-tarjeta hover:bg-amber-700 active:scale-[.98] transition;
+}
+.btn-vino { @apply inline-flex items-center justify-center gap-2 rounded-full bg-vino px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#6d1538] active:scale-[.98] transition; }
+.btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-600 border border-slate-200 hover:bg-slate-50 transition; }
+.pill { @apply rounded-full px-4 py-2 text-sm font-medium border transition cursor-pointer; }
